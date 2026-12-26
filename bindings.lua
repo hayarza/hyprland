@@ -1,21 +1,28 @@
--- Personal keybinding overrides. Loaded after Omarchy's defaults.
---
+-- Keep only your personal keybinding overrides here. Add new bindings with
+-- o.bind or replace defaults with o.rebind.
+
 -- See current bindings and descriptions:
 --   omarchy menu keybindings --print
---
--- Most of the old bindings.conf is now shipped by Omarchy itself (terminal,
--- tmux, browser, editor, Spotify, cliamp, lazydocker, Signal, Obsidian,
--- 1Password, ChatGPT, Grok, HEY mail/calendar, YouTube, WhatsApp, Google
--- Messages, X). Only the genuinely personal bits are kept here.
 
--- File manager: nemo instead of Omarchy's default nautilus.
-hl.unbind("SUPER + SHIFT + F")
-o.bind("SUPER + SHIFT + F", "File manager", { launch = "nemo" })
+-- To disable every Omarchy default binding, set this in
+-- ~/.config/hypr/hyprland.lua before require("default.hypr.omarchy"), then add
+-- only the bindings you want below:
+--   omarchy_default_bindings = false
 
--- Activity monitor. SUPER+SHIFT+T is unbound in Omarchy's defaults.
-o.bind("SUPER + SHIFT + T", "Activity", { tui = "btop" })
+-- To disable only the preinstalled app/webapp bindings, set this in the same
+-- place in ~/.config/hypr/hyprland.lua:
+--   omarchy_preinstalled_bindings = false
 
--- Lockscreen. Note: this takes SUPER+L away from Omarchy's default
--- "Toggle workspace layout" (omarchy-hyprland-workspace-layout-toggle).
-hl.unbind("SUPER + L")
-o.bind("SUPER + L", "Lockscreen", "omarchy-system-lock")
+-- Add a new binding. xdg-terminal-exec opens the default terminal.
+-- o.bind("SUPER + SHIFT + R", "SSH", "xdg-terminal-exec -e ssh your-server")
+
+-- Change an existing binding. o.rebind takes the same arguments as o.bind.
+-- This example replaces the default file manager with Flea.
+-- o.rebind("SUPER + SHIFT + F", "File manager", { launch = "flea" })
+
+-- Disable a default binding without replacing it.
+-- hl.unbind("SUPER + SHIFT + B")
+
+-- Logitech MX Keys examples:
+-- o.bind("SUPER + H", nil, "voxtype record toggle")
+-- o.bind("SUPER + PERIOD", nil, { panel = "omarchy.emojis" })
